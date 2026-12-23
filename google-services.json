@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "84018082813",
+    "project_id": "aplicacion-nomina",
+    "storage_bucket": "aplicacion-nomina.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:84018082813:android:73540dc114b0639568df94",
+        "android_client_info": {
+          "package_name": "com.esaumac.aplicacionnomina"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUhN26M8QH0WFXna9BL93iCWnVSITDyXg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

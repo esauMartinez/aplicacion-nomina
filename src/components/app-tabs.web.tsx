@@ -8,7 +8,7 @@ import {
 } from 'expo-router/ui';
 import { SymbolView } from 'expo-symbols';
 import type { ComponentProps } from 'react';
-import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
+import { Pressable, View, StyleSheet } from 'react-native';
 
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
 
@@ -22,11 +22,17 @@ export default function AppTabs() {
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
-            <TabButton>Home</TabButton>
+          <TabTrigger name="checador" href="/" asChild>
+            <TabButton>Checador</TabButton>
           </TabTrigger>
-          <TabTrigger name="explore" href="/explore" asChild>
-            <TabButton>Explore</TabButton>
+          <TabTrigger name="permisos" href="/permisos" asChild>
+            <TabButton>Permisos</TabButton>
+          </TabTrigger>
+          <TabTrigger name="tiempo-extra" href="/tiempo-extra" asChild>
+            <TabButton>Tiempo extra</TabButton>
+          </TabTrigger>
+          <TabTrigger name="vacaciones" href="/vacaciones" asChild>
+            <TabButton>Vacaciones</TabButton>
           </TabTrigger>
         </CustomTabList>
       </TabList>
@@ -51,14 +57,11 @@ export function TabButton({ children, isFocused, ...props }: TabButtonProps) {
 }
 
 export function CustomTabList(props: TabListProps) {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-
   return (
     <View {...props} style={styles.tabListContainer}>
       <ThemedView type="backgroundElement" style={styles.innerContainer}>
         <ThemedText type="smallBold" style={styles.brandText}>
-          Expo Starter
+          Checador
         </ThemedText>
 
         {props.children}
@@ -67,7 +70,7 @@ export function CustomTabList(props: TabListProps) {
           <Pressable style={styles.externalPressable}>
             <ThemedText type="link">Docs</ThemedText>
             <SymbolView
-              tintColor={colors.text}
+              tintColor={Colors.text}
               name={{ ios: 'arrow.up.right.square', web: 'link' }}
               size={12}
             />

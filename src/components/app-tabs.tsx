@@ -1,31 +1,37 @@
 import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
 
 import { Colors } from '@/constants/theme';
+import { useSession } from '@/lib/session';
 
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
+  // Permisos y vacaciones solo si la empresa los activó
+  const opciones = useSession().me?.opciones;
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor={Colors.backgroundElement}
+      indicatorColor={Colors.accentWash}
+      tintColor={Colors.accent}
+      iconColor={{ default: Colors.textSecondary, selected: Colors.accent }}
+      labelStyle={{ default: { color: Colors.textSecondary }, selected: { color: Colors.accent } }}>
       <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
-          renderingMode="template"
-        />
+        <NativeTabs.Trigger.Label>Checador</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="clock" md="schedule" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
+      <NativeTabs.Trigger name="permisos" hidden={!opciones?.permisos}>
+        <NativeTabs.Trigger.Label>Permisos</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="doc.text" md="description" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="tiempo-extra">
+        <NativeTabs.Trigger.Label>Tiempo extra</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="timer" md="more_time" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="vacaciones" hidden={!opciones?.vacaciones}>
+        <NativeTabs.Trigger.Label>Vacaciones</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf="calendar" md="event" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

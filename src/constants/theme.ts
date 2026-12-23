@@ -1,5 +1,4 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
  */
 
@@ -7,24 +6,27 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+/** Mismos colores que el cliente web de sistema-nomina (DESIGN.md). Solo modo claro. */
 export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
+  text: '#171717', // tinta
+  textSecondary: '#737373', // gris-tenue
+  label: '#404040', // gris-etiqueta
+  background: '#fafafa', // papel-gris
+  backgroundElement: '#ffffff', // blanco-hoja: tarjetas e inputs
+  backgroundSelected: '#f5f5f5', // neutral-100
+  line: '#e5e5e5', // gris-linea
+  border: '#d4d4d4', // gris-borde
+  accent: '#1d6f42', // verde de marca (brand-600)
+  accentWash: '#f0f8f3', // verde-wash (brand-50)
+  okText: '#047857',
+  okBg: '#ecfdf5',
+  pendienteText: '#92400e',
+  pendienteBg: '#fffbeb',
+  errorText: '#b91c1c',
+  errorBg: '#fef2f2',
 } as const;
 
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
+export type ThemeColor = keyof typeof Colors;
 
 export const Fonts = Platform.select({
   ios: {
@@ -63,3 +65,11 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/** Figtree, la tipografía del cliente web (se carga en src/app/_layout.tsx) */
+export const Figtree = {
+  regular: 'Figtree_400Regular',
+  medium: 'Figtree_500Medium',
+  semibold: 'Figtree_600SemiBold',
+  bold: 'Figtree_700Bold',
+} as const;
